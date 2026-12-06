@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Merhaba, ben Kıdıman</title>
+  <link rel="stylesheet" href="/templates/base.css" />
+  <script type="application/json" id="carousel-meta">
+  {
+    "slug": "kidiman-kimdir-html",
+    "caption": "Merhaba, ben Yiğit Arda. Bundan sonra burada Kıdıman olarak öğrendiklerimi paylaşacağım.\n\nYazılım mühendisliği 2. sınıf öğrencisiyim, part-time yazılım geliştirici olarak çalışıyorum ve HSD Ostimtech'te Proje Komitesi'ni yürütüyorum. Bu aralar gömülü sistemler tarafında da kendimi geliştirmeye çalışıyorum.\n\nSen şu an ne öğreniyorsun? Yorumlara yaz, belki bir sonraki post'un konusu olur.",
+    "hashtags": ["yazilim", "softwareengineering", "gomulusistemler", "ogrenci"]
+  }
+  </script>
+  <style>
+    /* Editorial HTML Mode Styles — adapts fluidly to both 1080x1080 (LinkedIn) & 1080x1350 (Instagram) */
+    .ed-header {
+      padding: 48px 68px 24px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .slide--dark .ed-header {
+      border-bottom-color: var(--dark-border);
+    }
+    .ed-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ed-brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid var(--primary);
+      object-fit: cover;
+    }
+    .ed-brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .slide--dark .ed-brand-title {
+      color: var(--white);
+    }
+    .ed-brand-title i {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .ed-counter {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .slide--dark .ed-counter {
+      color: var(--white);
+    }
+    .ed-counter span {
+      color: var(--muted);
+    }
+    .slide--dark .ed-counter span {
+      color: var(--dark-muted);
+    }
+
+    .ed-body {
+      flex: 1;
+      min-height: 0;
+      padding: 40px 68px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    body[data-platform="instagram"] .ed-body {
+      padding: 52px 68px 32px;
+    }
+
+    .ed-footer {
+      padding: 18px 68px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .slide--dark .ed-footer {
+      color: var(--dark-muted);
+    }
+    .ed-next {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .slide--dark .ed-next {
+      color: #60A5FA;
+    }
+
+    .ed-kicker {
+      align-self: flex-start;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid #BFDBFE;
+      border-radius: 999px;
+      padding: 7px 22px;
+      margin-bottom: 22px;
+    }
+    .slide--dark .ed-kicker {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: #93C5FD;
+    }
+
+    .ed-display-h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 84px;
+      line-height: 0.95;
+      color: var(--ink);
+      margin-bottom: 34px;
+    }
+    body[data-platform="instagram"] .ed-display-h2 {
+      font-size: 94px;
+      margin-bottom: 42px;
+    }
+    .ed-display-h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    /* Slide 1: Cover Halo + Mascot */
+    .cover-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 106px;
+      line-height: 1.05;
+      color: var(--white);
+      position: relative;
+      z-index: 2;
+      max-width: 72%;
+    }
+    body[data-platform="instagram"] .cover-title {
+      font-size: 116px;
+      max-width: 82%;
+    }
+    .cover-sub {
+      margin-top: 30px;
+      font-size: 23px;
+      line-height: 1.48;
+      color: var(--dark-muted);
+      max-width: 460px;
+      z-index: 2;
+    }
+    .halo-ring {
+      position: absolute;
+      right: 48px;
+      bottom: 36px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(37, 99, 235, 0.04) 70%);
+      border: 2px solid rgba(147, 197, 253, 0.24);
+      z-index: 1;
+    }
+    body[data-platform="instagram"] .halo-ring {
+      width: 410px;
+      height: 410px;
+      bottom: 48px;
+    }
+    .halo-mascot {
+      position: absolute;
+      right: 62px;
+      bottom: 20px;
+      width: 335px;
+      z-index: 2;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+    }
+    body[data-platform="instagram"] .halo-mascot {
+      width: 390px;
+      bottom: 28px;
+    }
+
+    /* Slide 2: Hat Rows */
+    .hat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    body[data-platform="instagram"] .hat-stack {
+      gap: 24px;
+    }
+    .hat-row {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 28px;
+    }
+    body[data-platform="instagram"] .hat-row {
+      padding: 30px 32px;
+    }
+    .hat-tag {
+      flex: 0 0 144px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      background: var(--tag-c, var(--primary));
+      border-radius: 14px;
+      text-align: center;
+      padding: 12px 0;
+    }
+    .hat-info {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .hat-info small {
+      display: block;
+      font-size: 22px;
+      font-weight: 450;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Slide 3 & 5: Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    body[data-platform="instagram"] .bento-grid {
+      gap: 28px;
+    }
+    .bento-tile {
+      border: 2px solid var(--border);
+      border-top: 10px solid var(--tile-c, var(--primary));
+      border-radius: 24px;
+      padding: 28px 30px 30px;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    body[data-platform="instagram"] .bento-tile {
+      padding: 38px 32px;
+      gap: 14px;
+    }
+    .bento-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.12em;
+      color: var(--tile-c, var(--primary));
+    }
+    .bento-tile h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 42px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .bento-tile p {
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--body);
+    }
+
+    /* Slide 4: Story + Big Display Quote */
+    .story-p {
+      font-size: 29px;
+      line-height: 1.5;
+      color: var(--body);
+      margin-bottom: 24px;
+    }
+    body[data-platform="instagram"] .story-p {
+      font-size: 31px;
+      margin-bottom: 30px;
+    }
+    .big-quote {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 56px;
+      line-height: 1.02;
+      color: var(--ink);
+      border-left: 10px solid var(--yellow);
+      padding: 8px 0 8px 32px;
+    }
+    body[data-platform="instagram"] .big-quote {
+      font-size: 64px;
+      margin-top: 20px;
+    }
+    .big-quote em {
+      font-style: normal;
+      color: var(--yellow);
+    }
+
+    /* Slide 6: Roadmap + Question Banner */
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .roadmap-item {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 2px dashed var(--border);
+    }
+    body[data-platform="instagram"] .roadmap-item {
+      padding: 28px 0;
+    }
+    .roadmap-item:last-child {
+      border-bottom: none;
+    }
+    .roadmap-num {
+      flex: 0 0 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--step-c, var(--primary));
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .roadmap-text {
+      font-size: 27px;
+      line-height: 1.35;
+      color: var(--ink);
+      font-weight: 650;
+    }
+    .roadmap-text small {
+      display: block;
+      font-weight: 450;
+      font-size: 21px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .ask-banner {
+      margin-top: 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 26px 34px;
+      font-size: 27px;
+      line-height: 1.42;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.22);
+    }
+    body[data-platform="instagram"] .ask-banner {
+      margin-top: 38px;
+      padding: 32px 36px;
+    }
+
+    /* Slide 7: Unified Dark Closing CTA */
+    .closing-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 68px;
+      position: relative;
+    }
+    .closing-avatar {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      border: 7px solid var(--white);
+      box-shadow: 0 0 0 14px rgba(37, 99, 235, 0.32), 0 24px 60px rgba(0, 0, 0, 0.5);
+      margin-bottom: 38px;
+      object-fit: cover;
+    }
+    .closing-h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 98px;
+      line-height: 0.96;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .closing-h2 em {
+      font-style: normal;
+      color: #60A5FA;
+    }
+    .closing-sub {
+      font-size: 25px;
+      color: var(--dark-muted);
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+    .social-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      z-index: 2;
+    }
+    .social-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 25px;
+      font-weight: 600;
+      background: var(--dark-surface);
+      border: 2px solid var(--dark-border);
+      border-radius: 999px;
+      padding: 13px 34px;
+      color: var(--white);
+    }
+    .social-pill span {
+      color: #60A5FA;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.1em;
+    }
+    .closing-wave {
+      position: absolute;
+      left: 34px;
+      bottom: 22px;
+      width: 235px;
+      filter: drop-shadow(0 0 24px rgba(37, 99, 235, 0.35));
+    }
+    body[data-platform="instagram"] .closing-wave {
+      width: 265px;
+      bottom: 32px;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <!-- 1. KAPAK (Koyu Tema + Halo Ring + Kıdıman) -->
+    <section class="slide slide--dark slide--grid">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">01 <span>/ 07</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker">Tanışalım</div>
+        <h1 class="cover-title">
+          Merhaba,<br />
+          <span style="color:#3B82F6;" lang="en">BEN KIDIMAN:</span><br />
+          tutkulu bir<br />
+          öğrenci ve<br />
+          <span style="color:#10B981;">geliştirici.</span>
+        </h1>
+        <p class="cover-sub" data-only="instagram">
+          Okul, iş ve projeler arasında öğrendiğim her şeyi sade notlarla burada paylaşıyorum.
+        </p>
+        <div class="halo-ring"></div>
+        <img class="halo-mascot" src="/assets/images/kidiman/pose-standing-backpack.png" alt="Kıdıman" />
+      </div>
+      <footer class="ed-footer">
+        <span>Yiğit Arda Kıdıman</span>
+        <span class="ed-next">KAYDIR →</span>
+      </footer>
+    </section>
+
+    <!-- 2. BEN KİMİM? -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">02 <span>/ 07</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker">Ben kimim?</div>
+        <h2 class="ed-display-h2">Üç şapka, <em>bir yol.</em></h2>
+        <div class="hat-stack">
+          <div class="hat-row">
+            <div class="hat-tag" style="--tag-c:#2563EB;">OKUL</div>
+            <div class="hat-info">
+              Ostim Teknik Üniversitesi
+              <small>İngilizce Yazılım Mühendisliği, 2. sınıf</small>
+            </div>
+          </div>
+          <div class="hat-row">
+            <div class="hat-tag" style="--tag-c:#10B981;">İŞ</div>
+            <div class="hat-info">
+              Part-time yazılım geliştirici
+              <small>Okulun yanında gerçek projelerde çalışıyorum</small>
+            </div>
+          </div>
+          <div class="hat-row">
+            <div class="hat-tag" style="--tag-c:#F59E0B;">KULÜP</div>
+            <div class="hat-info">
+              HSD Ostimtech
+              <small>Proje Komitesi Başkanı</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="ed-footer">
+        <span>Okul + iş + projeler, aynı anda</span>
+        <span class="ed-next">→</span>
+      </footer>
+    </section>
+
+    <!-- 3. ŞU AN NEYLE UĞRAŞIYORUM? -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">03 <span>/ 07</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker">Şu an neyle uğraşıyorum?</div>
+        <div class="bento-grid">
+          <div class="bento-tile" style="--tile-c:#8B5CF6;">
+            <div class="bento-num">01</div>
+            <h3>Gömülü sistemler</h3>
+            <p>Bu alanda kendimi geliştirmeye çalışıyorum.</p>
+          </div>
+          <div class="bento-tile" style="--tile-c:#10B981;">
+            <div class="bento-num">02</div>
+            <h3 lang="en">Twicely</h3>
+            <p>ODTÜ Edu Hackathon'da takımımla el yazısı sınav kâğıtlarını okuyan bir sistem geliştirdik.</p>
+          </div>
+          <div class="bento-tile" style="--tile-c:#2563EB;">
+            <div class="bento-num">03</div>
+            <h3 style="text-transform:none;" lang="en">kidiman.com</h3>
+            <p>React ve Three.js ile kendi portfolyo sitem.</p>
+          </div>
+          <div class="bento-tile" style="--tile-c:#F59E0B;">
+            <div class="bento-num">04</div>
+            <h3>Eğitim rehberleri</h3>
+            <p>Kulüpte Git, HTML/CSS/JS ve React rehberleri hazırlıyorum.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="ed-footer">
+        <span>Hepsi aktif olarak devam ediyor</span>
+        <span class="ed-next">→</span>
+      </footer>
+    </section>
+
+    <!-- 4. NEDEN PAYLAŞMAYA BAŞLIYORUM? -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">04 <span>/ 07</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker">Neden paylaşmaya başlıyorum?</div>
+        <p class="story-p">
+          Her gün yeni bir şey öğreniyorum: bir hata, bir kavram, bir proje kararı. Ama bunların çoğu sadece kendi notlarımda kalıyordu.
+        </p>
+        <p class="story-p">
+          Artık öğrendiklerimi sade ve uygulanabilir haliyle burada paylaşacağım. Hem kendim için düzenli bir tekrar, hem de aynı yoldan geçenler için kısa bir rehber.
+        </p>
+        <blockquote class="big-quote">
+          Bir şeyi gerçekten öğrenip öğrenmediğini, onu <em>başkasına anlatmaya</em> çalışınca anlarsın.
+        </blockquote>
+      </div>
+      <footer class="ed-footer">
+        <span>Öğren · Not al · Paylaş</span>
+        <span class="ed-next">→</span>
+      </footer>
+    </section>
+
+    <!-- 5. BU PROFİLDE NELER BULACAKSIN? -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">05 <span>/ 07</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker">Bu profilde neler bulacaksın?</div>
+        <h2 class="ed-display-h2" data-only="instagram">Dört ana <em>odak alanı.</em></h2>
+        <div class="bento-grid">
+          <div class="bento-tile" style="--tile-c:#2563EB;">
+            <div class="bento-num">ODAK 01</div>
+            <h3>Web</h3>
+            <p>React ile gerçek projelerden çıkan dersler.</p>
+          </div>
+          <div class="bento-tile" style="--tile-c:#8B5CF6;">
+            <div class="bento-num">ODAK 02</div>
+            <h3>Gömülü</h3>
+            <p>Öğrenirken yaptığım hatalar ve çözümleri.</p>
+          </div>
+          <div class="bento-tile" style="--tile-c:#10B981;">
+            <div class="bento-num">ODAK 03</div>
+            <h3>Öğrenci + Dev</h3>
+            <p>Okul, iş ve projeleri birlikte yürütmek.</p>
+          </div>
+          <div class="bento-tile" style="--tile-c:#F59E0B;">
+            <div class="bento-num">ODAK 04</div>
+            <h3>Araçlar</h3>
+            <p>İşimi kolaylaştıran otomasyonlar.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="ed-footer">
+        <span>Takipte kal</span>
+        <span class="ed-next">→</span>
+      </footer>
+    </section>
+
+    <!-- 6. SIRADA NE VAR? -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">06 <span>/ 07</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker">Sırada ne var?</div>
+        <div class="roadmap-list">
+          <div class="roadmap-item" style="--step-c:#10B981;">
+            <div class="roadmap-num">1</div>
+            <div class="roadmap-text">
+              24 saatte el yazısı sınav kâğıdını okuyan bir AI nasıl yapılır?
+              <small>Hackathon hikâyesi</small>
+            </div>
+          </div>
+          <div class="roadmap-item" style="--step-c:#2563EB;">
+            <div class="roadmap-num">2</div>
+            <div class="roadmap-text">
+              Bir developer markasına neden maskot lazım?
+              <small>Kıdıman'ın arkasındaki karakter</small>
+            </div>
+          </div>
+          <div class="roadmap-item" style="--step-c:#8B5CF6;">
+            <div class="roadmap-num">3</div>
+            <div class="roadmap-text">
+              Gömülü sistemlere sıfırdan girerken neler öğreniyorum?
+              <small>Öğrenme notları</small>
+            </div>
+          </div>
+        </div>
+        <div class="ask-banner">
+          Sen şu an ne öğreniyorsun? Yorumlara yaz, belki bir sonraki post'un konusu olur.
+        </div>
+      </div>
+      <footer class="ed-footer">
+        <span>Yakında yayında</span>
+        <span class="ed-next">→</span>
+      </footer>
+    </section>
+
+    <!-- 7. KAPANIŞ / CTA -->
+    <section class="slide slide--dark slide--grid">
+      <div class="closing-center">
+        <img class="closing-avatar" src="/assets/avatar.png" alt="KIDIMAN" />
+        <h2 class="closing-h2">Birlikte <em>öğrenelim.</em></h2>
+        <p class="closing-sub">Faydalı bulduysan takip et ve kaydet, yolculuğun devamını kaçırma.</p>
+        <div class="social-pills">
+          <div class="social-pill"><span lang="en">LINKEDIN</span>Yiğit Arda Kıdıman</div>
+          <div class="social-pill"><span lang="en">INSTAGRAM</span><b lang="en" style="font-weight:600;">@codewithkidiman</b></div>
+          <div class="social-pill"><span lang="en">WEB</span><b lang="en" style="font-weight:600;">kidiman.com</b></div>
+        </div>
+        <img class="closing-wave" src="/assets/images/kidiman/sticker-waving-code-transparent.png" alt="Kıdıman" />
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

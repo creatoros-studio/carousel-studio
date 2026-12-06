@@ -1,0 +1,26 @@
+{
+  "account": "your-email@gmail.com",
+  "rootUrl": "https://drive.google.com/drive/folders/YOUR_ROOT_FOLDER_ID",
+  "localMountPath": null,
+  "folders": {
+    "root": "YOUR_ROOT_FOLDER_ID",
+    "brandAssets": {
+      "root": "YOUR_BRAND_ASSETS_FOLDER_ID",
+      "fonts": "YOUR_FONTS_FOLDER_ID",
+      "mascot": "YOUR_MASCOT_FOLDER_ID",
+      "audio": "YOUR_AUDIO_FOLDER_ID",
+      "videoTemplates": "YOUR_VIDEO_TEMPLATES_FOLDER_ID",
+      "bRoll": "YOUR_BROLL_FOLDER_ID"
+    },
+    "carousels": {
+      "root": "YOUR_CAROUSELS_FOLDER_ID",
+      "ready": "YOUR_CAROUSELS_READY_FOLDER_ID",
+      "published": "YOUR_CAROUSELS_PUBLISHED_FOLDER_ID"
+    },
+    "videos": {
+      "root": "YOUR_VIDEOS_FOLDER_ID",
+      "ready": "YOUR_VIDEOS_READY_FOLDER_ID",
+      "published": "YOUR_VIDEOS_PUBLISHED_FOLDER_ID"
+    }
+  }
+}

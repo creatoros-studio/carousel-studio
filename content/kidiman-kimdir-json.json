@@ -1,0 +1,141 @@
+{
+  "slug": "kidiman-kimdir-json",
+  "documentTitle": "Merhaba, ben Kıdıman",
+  "category": "TANIŞALIM",
+  "cover": {
+    "align": "left",
+    "kicker": "KIDIMAN • TANIŞALIM",
+    "swipePrompt": "KAYDIR →",
+    "image": {
+      "src": "assets/images/kidiman/pose-standing-backpack.png",
+      "width": 360
+    },
+    "lines": [
+      [{ "text": "MERHABA," }],
+      [{ "text": "BEN KIDIMAN:", "color": "#2563EB" }],
+      [{ "text": "TUTKULU BİR" }],
+      [{ "text": "ÖĞRENCİ VE" }],
+      [{ "text": "GELİŞTİRİCİ.", "color": "#10B981" }]
+    ]
+  },
+  "pages": [
+    {
+      "title": "Ben Kimim?",
+      "blocks": [
+        {
+          "type": "bullets",
+          "style": "cards",
+          "items": [
+            "Okul: Ostim Teknik Üniversitesi, İngilizce Yazılım Mühendisliği 2. sınıf.",
+            "İş: Part-time yazılım geliştirici olarak çalışıyorum.",
+            "Kulüp: HSD Ostimtech'te Proje Komitesi Başkanı."
+          ],
+          "accent": "#2563EB"
+        },
+        {
+          "type": "callout",
+          "kicker": "TEK CÜMLEYLE",
+          "text": "Okul, iş ve kendi projelerimi aynı anda yürütmeyi öğrenen bir yazılım öğrencisiyim.",
+          "background": "#EFF6FF",
+          "accent": "#2563EB"
+        }
+      ]
+    },
+    {
+      "title": "Şu An Neyle Uğraşıyorum?",
+      "blocks": [
+        {
+          "type": "bullets",
+          "style": "numbered",
+          "items": [
+            "Gömülü sistemler: Bu alanda kendimi geliştirmeye çalışıyorum.",
+            "Twicely: ODTÜ Edu Hackathon'da takımımla el yazısı sınav kâğıtlarını okuyan bir sistem geliştirdik.",
+            "kidiman.com: React ve Three.js ile kendi portfolyo sitem.",
+            "Eğitim rehberleri: Kulüpte Git, HTML/CSS/JS ve React rehberleri hazırlıyorum."
+          ],
+          "accent": "#10B981"
+        }
+      ]
+    },
+    {
+      "title": "Neden Paylaşmaya Başlıyorum?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Her gün yeni bir şey öğreniyorum: bir hata, bir kavram, bir proje kararı. Ama bunların çoğu sadece kendi notlarımda kalıyordu."
+        },
+        {
+          "type": "paragraph",
+          "text": "Artık öğrendiklerimi sade ve uygulanabilir haliyle burada paylaşacağım. Hem kendim için düzenli bir tekrar, hem de aynı yoldan geçenler için kısa bir rehber."
+        },
+        {
+          "type": "quote",
+          "text": "Bir şeyi gerçekten öğrenip öğrenmediğini, onu başkasına anlatmaya çalışınca anlarsın.",
+          "accent": "#F59E0B"
+        }
+      ]
+    },
+    {
+      "title": "Bu Profilde Neler Bulacaksın?",
+      "blocks": [
+        {
+          "type": "grid",
+          "columns": [
+            {
+              "title": "Web",
+              "text": "React ile gerçek projelerden çıkan dersler.",
+              "accent": "#2563EB"
+            },
+            {
+              "title": "Gömülü",
+              "text": "Öğrenirken yaptığım hatalar ve çözümleri.",
+              "accent": "#8B5CF6"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "columns": [
+            {
+              "title": "Öğrenci + Dev",
+              "text": "Okul, iş ve projeleri birlikte yürütmek.",
+              "accent": "#10B981"
+            },
+            {
+              "title": "Araçlar",
+              "text": "İşimi kolaylaştıran otomasyonlar.",
+              "accent": "#F59E0B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sırada Ne Var?",
+      "blocks": [
+        {
+          "type": "card",
+          "title": "Yakında Paylaşacaklarım",
+          "text": "1) 24 saatte el yazısı sınav kâğıdını okuyan bir AI nasıl yapılır?\n2) Bir developer markasına neden maskot lazım?\n3) Gömülü sistemlere sıfırdan girerken neler öğreniyorum?",
+          "accent": "#10B981",
+          "background": "#ECFDF5",
+          "border": "#D1FAE5"
+        },
+        {
+          "type": "callout",
+          "kicker": "SIRA SENDE",
+          "text": "Sen şu an ne öğreniyorsun? Yorumlara yaz, belki bir sonraki post'un konusu olur.",
+          "accent": "#2563EB",
+          "background": "#EFF6FF"
+        }
+      ]
+    }
+  ],
+  "caption": "Merhaba, ben Yiğit Arda. Bundan sonra burada Kıdıman olarak öğrendiklerimi paylaşacağım.\n\nYazılım mühendisliği 2. sınıf öğrencisiyim, part-time yazılım geliştirici olarak çalışıyorum ve HSD Ostimtech'te Proje Komitesi'ni yürütüyorum. Bu aralar gömülü sistemler tarafında da kendimi geliştirmeye çalışıyorum.\n\nSen şu an ne öğreniyorsun? Yorumlara yaz, belki bir sonraki post'un konusu olur.",
+  "hashtags": [
+    "yazilim",
+    "softwareengineering",
+    "gomulusistemler",
+    "ogrenci"
+  ]
+}

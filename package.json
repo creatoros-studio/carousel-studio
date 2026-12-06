@@ -1,0 +1,22 @@
+{
+  "name": "@creatoros/carousel-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-Native Carousel Engine — Brand Kit tokens, JSON templates + freeform HTML mode, single-command LinkedIn 1:1 vector PDF & Instagram 4:5 PNG renderer.",
+  "bin": {
+    "carousel": "./src/cli.mjs"
+  },
+  "scripts": {
+    "render": "node src/cli.mjs render",
+    "push-drive": "node src/cli.mjs push-drive",
+    "pull-assets": "node src/cli.mjs pull-assets",
+    "check": "node src/cli.mjs check"
+  },
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
