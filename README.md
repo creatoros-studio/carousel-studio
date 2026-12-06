@@ -1,8 +1,4 @@
-<p align="right">
-  <a href="./README.tr.md">
-    <img src="https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e-2563EB?style=for-the-badge" alt="Türkçe" />
-  </a>
-</p>
+**English** · [Türkçe](./README.tr.md)
 
 # CreatorOS — Carousel Studio 🚀
 

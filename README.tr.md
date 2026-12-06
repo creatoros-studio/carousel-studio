@@ -1,8 +1,4 @@
-<p align="right">
-  <a href="./README.md">
-    <img src="https://img.shields.io/badge/Language-English-2563EB?style=for-the-badge" alt="English" />
-  </a>
-</p>
+[English](./README.md) · **Türkçe**
 
 # CreatorOS — Carousel Studio 🚀
 
