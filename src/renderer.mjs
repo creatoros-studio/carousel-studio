@@ -69,6 +69,41 @@ async function checkSlideOverflows(page) {
 }
 
 /**
+ * Reports images that failed to load (404, bad path, non-image response) and web fonts that errored.
+ * Without this, a typo in a mascot path silently renders an empty frame.
+ */
+async function findBrokenAssets(page) {
+  return page.evaluate(() => {
+    const problems = [];
+    for (const img of Array.from(document.images)) {
+      const src = img.getAttribute("src");
+      if (src && img.complete && img.naturalWidth === 0) {
+        problems.push(`görsel yüklenemedi: ${src}`);
+      }
+    }
+    for (const face of document.fonts) {
+      if (face.status === "error") {
+        problems.push(`font yüklenemedi: ${face.family} (${face.weight})`);
+      }
+    }
+    return problems;
+  });
+}
+
+/**
+ * Removes slide PNGs, PDFs and caption files left over from an earlier render of the same slug,
+ * so a deck that shrank from 8 to 6 slides doesn't keep (and upload) stale 07.png / 08.png.
+ * Debug HTML written by --html-out is kept.
+ */
+function clearPreviousRender(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    if (/^\d+\.png$/i.test(name) || /\.pdf$/i.test(name) || name === "caption.txt") {
+      fs.rmSync(path.join(dir, name), { force: true });
+    }
+  }
+}
+
+/**
  * Renders HTML slides for one or more target platforms (`linkedin`, `instagram`).
  */
 export async function renderHtmlDeck({
@@ -141,6 +176,15 @@ export async function renderHtmlDeck({
           );
         });
 
+        const assetIssues = await findBrokenAssets(page);
+        if (assetIssues.length > 0) {
+          const msg = assetIssues.join("; ");
+          if (strictOverflow) {
+            throw new Error(`[${targetId}] Yüklenemeyen varlık — ${msg}`);
+          }
+          console.warn(`⚠️ [${targetId}] Uyarı: ${msg}`);
+        }
+
         const { slideCount, issues } = await checkSlideOverflows(page);
         if (slideCount === 0) {
           throw new Error(`[${targetId}] Hiç '.slide' elementi bulunamadı.`);
@@ -159,6 +203,7 @@ export async function renderHtmlDeck({
 
         const targetOutDir = path.join(outputDir, slug, targetId);
         fs.mkdirSync(targetOutDir, { recursive: true });
+        clearPreviousRender(targetOutDir);
 
         const shouldPdf = exportPdfOverride ?? preset.exportPdf;
         const shouldPng = exportPngOverride ?? (preset.exportPng || exportPreviews);

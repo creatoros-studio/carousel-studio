@@ -81,7 +81,7 @@ function renderHeader(platform, { pageIndex, totalPages, category }) {
             ${VERIFIED_SVG}
             ${category ? `<span class="category-pill">${escapeHtml(trUpper(category))}</span>` : ""}
           </div>
-          <span class="ig-handle" lang="en">${BRAND.identity.handle}</span>
+          <span class="ig-handle" lang="en">${BRAND.identity.instagramHandle}</span>
         </div>
       </div>
       ${tracker}
@@ -107,7 +107,7 @@ function renderFooter(platform, { pageIndex, totalPages, isLast = false, swipePr
 
   return `
     <footer class="slide-footer">
-      <span lang="en">${BRAND.identity.handle}</span>
+      <span lang="en">${BRAND.identity.instagramHandle}</span>
       ${
         !isLast
           ? `<span class="swipe-cta">${escapeHtml(swipePrompt || "Kaydır →")}</span>`
@@ -340,7 +340,7 @@ function renderClosingSlide(content, platform, totalPages) {
     { num: "01", title: "KAYDET", desc: "İhtiyacın olduğunda dönüp bakmak için kaydet.", accent: BRAND.colors.primary },
     { num: "02", title: "PAYLAŞ", desc: "Faydalı olacağını düşündüğün arkadaşına gönder.", accent: BRAND.colors.green },
     { num: "03", title: "YORUM YAP", desc: "Deneyimlerini ve düşüncelerini yorumlarda belirt.", accent: BRAND.colors.yellow },
-    { num: "04", title: "TAKİP ET", desc: `${BRAND.identity.handle} ile yazılım, gömülü sistemler ve otomasyon içerikleri.`, accent: BRAND.colors.purple }
+    { num: "04", title: "TAKİP ET", desc: `${BRAND.identity.instagramHandle} ile yazılım, gömülü sistemler ve otomasyon içerikleri.`, accent: BRAND.colors.purple }
   ];
 
   return `
@@ -349,7 +349,7 @@ function renderClosingSlide(content, platform, totalPages) {
       <div class="ig-cta-wrap">
         <img class="ig-cta-avatar" src="${BRAND.assets.avatar}" alt="KIDIMAN" />
         <div class="ig-cta-brand" lang="en">${BRAND.identity.name}</div>
-        <div class="ig-cta-handle" lang="en">${BRAND.identity.handle}</div>
+        <div class="ig-cta-handle" lang="en">${BRAND.identity.instagramHandle}</div>
         <h2 class="ig-cta-heading">Bu Rehberi Faydalı Bulduysan:</h2>
         <div class="ig-cta-actions">
           ${actions
@@ -366,7 +366,7 @@ function renderClosingSlide(content, platform, totalPages) {
             )
             .join("")}
         </div>
-        <div class="ig-cta-banner" lang="en">DAHA FAZLASI İÇİN • ${BRAND.identity.handle.toUpperCase()}</div>
+        <div class="ig-cta-banner" lang="en">DAHA FAZLASI İÇİN • ${BRAND.identity.instagramHandle.toUpperCase()}</div>
       </div>
       ${renderFooter("instagram", { pageIndex: totalPages, totalPages, isLast: true })}
     </section>

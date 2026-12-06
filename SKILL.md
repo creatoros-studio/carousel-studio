@@ -136,7 +136,7 @@ node src/cli.mjs render content/<slug>.json --preview
 node src/cli.mjs render content/<slug>.json --target linkedin --preview
 node src/cli.mjs render content/<slug>.html --target all --preview
 
-# 3. Google Drive (CreatorOS / 02_Renders/<slug>) senkronizasyonu:
+# 3. Google Drive (CreatorOS / 01_Carousels/01_Ready/<slug>) senkronizasyonu:
 node src/cli.mjs render content/<slug>.html --preview --drive
 node src/cli.mjs push-drive <slug>
 node src/cli.mjs pull-assets

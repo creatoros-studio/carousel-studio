@@ -48,6 +48,19 @@ function parseArgs(argv) {
   return { positional, flags };
 }
 
+function reportDriveSync(syncRes) {
+  if (syncRes.mode === "local-stream") {
+    console.log(`   ✅ Yerel Drive klasörüne senkronize edildi: ${syncRes.destination}`);
+    return;
+  }
+  console.log(`   ✅ Drive klasörü: ${syncRes.url} (${syncRes.files.length} dosya)`);
+  if (syncRes.stale?.length) {
+    console.warn(
+      `   ⚠️ Drive'da yerelde artık olmayan eski render dosyaları var, elle silin: ${syncRes.stale.join(", ")}`
+    );
+  }
+}
+
 async function runCheck() {
   console.log("🔍 CreatorOS Carousel Studio ortam kontrolü...");
   const requiredFiles = [
@@ -159,12 +172,7 @@ async function runRender(inputArg, flags) {
 
   if (flags.drive) {
     console.log(`\n☁️ Google Drive'a yükleniyor (01_Carousels/01_Ready/${slug})...`);
-    const syncRes = await pushRenderToDrive(slug, flags.outDir);
-    if (syncRes.mode === "local-stream") {
-      console.log(`   ✅ Yerel Drive klasörüne senkronize edildi: ${syncRes.destination}`);
-    } else {
-      console.log(`   ✅ Drive klasörü: ${syncRes.url} (${syncRes.files.length} dosya)`);
-    }
+    reportDriveSync(await pushRenderToDrive(slug, flags.outDir));
   }
 }
 
@@ -186,12 +194,7 @@ async function main() {
     const slug = positional[1];
     if (!slug) throw new Error("Kullanım: node src/cli.mjs push-drive <slug>");
     console.log(`☁️ Google Drive'a yükleniyor (01_Carousels/01_Ready/${slug})...`);
-    const syncRes = await pushRenderToDrive(slug, flags.outDir);
-    console.log(
-      syncRes.mode === "local-stream"
-        ? `✅ Senkronize edildi: ${syncRes.destination}`
-        : `✅ Yüklendi: ${syncRes.url} (${syncRes.files.length} dosya)`
-    );
+    reportDriveSync(await pushRenderToDrive(slug, flags.outDir));
     return;
   }
 
