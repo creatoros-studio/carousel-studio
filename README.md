@@ -1,56 +1,62 @@
+<p align="right">
+  <a href="./README.tr.md">
+    <img src="https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e-2563EB?style=for-the-badge" alt="Türkçe" />
+  </a>
+</p>
+
 # CreatorOS — Carousel Studio 🚀
 
-**Kıdıman (`KIDIMAN`)** Brand Kit uyumlu, HTML/CSS + Playwright tabanlı **AI-Native Carousel Engine**.
+**Kıdıman (`KIDIMAN`)** Brand Kit compliant, HTML/CSS + Playwright powered **AI-Native Carousel Engine**.
 
-Tek bir içerik kaynağından (`.json` şablonu veya serbest `.html` tasarımı) tek komutla:
-- **LinkedIn (1080×1080, 1:1):** Seçilebilir vektör metinli PDF (`<slug>.pdf`) + isteğe bağlı PNG önizlemeleri
-- **Instagram (1080×1350, 4:5):** Yüksek çözünürlüklü PNG slaytlar (`01.png`, `02.png`...) + `caption.txt`
+From a single content source (`.json` template or freeform `.html` design), with one command it generates:
+- **LinkedIn (1080×1080, 1:1):** Selectable vector-text PDF (`<slug>.pdf`) + optional PNG previews
+- **Instagram (1080×1350, 4:5):** High-resolution PNG slides (`01.png`, `02.png`...) + `caption.txt`
 
-üretir ve her slaytta gerçek tarayıcı DOM motoruyla **otomatik taşma (overflow) kontrolü** yapar.
+and runs **automatic overflow detection** on every slide using a real browser DOM engine.
 
 ---
 
-## Kurulum & Kontrol
+## Setup & Check
 
 ```bash
 npm install
 npm run check
 ```
 
-*(Yerel Chrome veya Edge kuruluysa ekstra tarayıcı indirmeden doğrudan çalışır.)*
+*(If Google Chrome or Microsoft Edge is installed locally, it runs directly without downloading an extra browser.)*
 
-## Kullanım
+## Usage
 
 ```bash
-# Hem LinkedIn PDF hem Instagram PNG (+ LinkedIn önizleme PNG'leri) üret
+# Generate both LinkedIn PDF and Instagram PNGs (+ LinkedIn preview PNGs)
 node src/cli.mjs render content/kidiman-kimdir-json.json --preview
 
-# Serbest AI HTML modunda özel diyagramlı sunum üret
+# Render a custom diagram deck in freeform AI HTML mode
 node src/cli.mjs render content/josephus-dairesel-kuyruk.html --preview
 
-# Sadece tek hedef
+# Single target only
 node src/cli.mjs render content/kidiman-kimdir-json.json --target linkedin
 node src/cli.mjs render content/kidiman-kimdir-json.json --target instagram
 
-# Render al ve doğrudan Google Drive (01_Carousels/01_Ready/<slug>) klasörüne yükle
+# Render and upload directly to Google Drive (01_Carousels/01_Ready/<slug>)
 node src/cli.mjs render content/kidiman-kimdir-html.html --preview --drive
 
-# Daha önce üretilmiş bir çıktıyı Drive'a gönder veya marka varlıklarını Drive'dan çek
+# Push an existing output to Drive or pull brand assets from Drive
 node src/cli.mjs push-drive kidiman-kimdir-html
 node src/cli.mjs pull-assets
 ```
 
-## Çıktı Yapısı
+## Output Structure
 
 ```text
 output/
 └── <slug>/
     ├── linkedin/
-    │   ├── <slug>.pdf       # 1080x1080 vektör metinli LinkedIn PDF
-    │   └── 01.png ...       # (--preview verildiğinde kontrol PNG'leri)
+    │   ├── <slug>.pdf       # 1080x1080 vector-text LinkedIn PDF
+    │   └── 01.png ...       # (preview PNGs when --preview is passed)
     └── instagram/
-        ├── 01.png ...       # 1080x1350 Instagram slaytları
-        └── caption.txt      # Hook + açıklama + hashtag metni
+        ├── 01.png ...       # 1080x1350 Instagram slides
+        └── caption.txt      # Hook + description + hashtags
 ```
 
-AI ajanları için tasarım standartları ve şema referansı: [SKILL.md](./SKILL.md).
+Design standards and schema reference for AI agents: [SKILL.md](./SKILL.md).
