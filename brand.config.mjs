@@ -8,7 +8,6 @@ export const BRAND = {
   identity: {
     name: "KIDIMAN",
     displayName: "Kıdıman",
-    handle: "@kidiman",
     instagramHandle: "@codewithkidiman",
     linkedinUrl: "linkedin.com/in/yigitardakidiman",
     website: "kidiman.com"

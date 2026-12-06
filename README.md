@@ -23,7 +23,7 @@ npm run check
 
 ```bash
 # Hem LinkedIn PDF hem Instagram PNG (+ LinkedIn önizleme PNG'leri) üret
-node src/cli.mjs render content/kidiman-kimdir-ben-kimim.json --preview
+node src/cli.mjs render content/kidiman-kimdir-json.json --preview
 
 # Serbest AI HTML modunda özel diyagramlı sunum üret
 node src/cli.mjs render content/josephus-dairesel-kuyruk.html --preview
@@ -32,7 +32,7 @@ node src/cli.mjs render content/josephus-dairesel-kuyruk.html --preview
 node src/cli.mjs render content/kidiman-kimdir-json.json --target linkedin
 node src/cli.mjs render content/kidiman-kimdir-json.json --target instagram
 
-# Render al ve doğrudan Google Drive (02_Renders/<slug>) klasörüne yükle
+# Render al ve doğrudan Google Drive (01_Carousels/01_Ready/<slug>) klasörüne yükle
 node src/cli.mjs render content/kidiman-kimdir-html.html --preview --drive
 
 # Daha önce üretilmiş bir çıktıyı Drive'a gönder veya marka varlıklarını Drive'dan çek

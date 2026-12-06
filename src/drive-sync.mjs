@@ -22,12 +22,25 @@ function sleepSync(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
+// PowerShell single-quoted strings are fully literal; the only escape is doubling the quote.
+// This keeps paths with spaces, $, `, ", ( ) etc. intact.
+function psQuote(arg) {
+  return `'${String(arg).replace(/'/g, "''")}'`;
+}
+
 function execGdriveOnce(args) {
-  const quoted = args.map((a) => (a.includes(" ") ? `"${a.replace(/"/g, '\\"')}"` : a)).join(" ");
-  return execFileSync("powershell.exe", ["-NoProfile", "-Command", `gdrive ${quoted}`], {
+  // ErrorActionPreference=Stop makes a missing `gdrive` a terminating error (non-zero exit);
+  // otherwise $LASTEXITCODE stays empty and `exit` would report success.
+  const command = `$ErrorActionPreference = 'Stop'; & gdrive ${args.map(psQuote).join(" ")}; exit $LASTEXITCODE`;
+  return execFileSync("powershell.exe", ["-NoProfile", "-Command", command], {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"]
   });
+}
+
+function parseItemList(raw) {
+  const parsed = JSON.parse(raw || "[]");
+  return Array.isArray(parsed) ? parsed : parsed.files || [];
 }
 
 function runGdrive(args, maxRetries = 4) {
@@ -36,6 +49,12 @@ function runGdrive(args, maxRetries = 4) {
       return execGdriveOnce(args);
     } catch (err) {
       const stderr = String(err.stderr || err.message || "");
+      if (stderr.includes("CommandNotFoundException")) {
+        throw new Error(
+          "'gdrive' komutu bulunamadı. gdrive CLI'ı kurup PATH'e ekleyin ya da drive.config.json içinde " +
+            "'localMountPath' (veya CREATOROS_DRIVE_PATH ortam değişkeni) ile yerel Google Drive klasörünü belirtin."
+        );
+      }
       const isRateLimit =
         stderr.includes("RATE_LIMIT_EXCEEDED") ||
         stderr.includes("rateLimitExceeded") ||
@@ -53,8 +72,7 @@ function runGdrive(args, maxRetries = 4) {
 
 function listFolderItemsMap(folderId) {
   const listJson = runGdrive(["readonly", "ls", folderId, "--max", "200", "--json"]);
-  const parsed = JSON.parse(listJson || "[]");
-  const items = Array.isArray(parsed) ? parsed : parsed.files || [];
+  const items = parseItemList(listJson);
   const map = new Map();
   for (const item of items) {
     if (!item.trashed) map.set(item.name, item);
@@ -91,8 +109,19 @@ function upsertDriveFile(localFilePath, parentId, existingMap) {
   return { id: null, action: "uploaded", name: fileName };
 }
 
+function isRenderArtifact(name) {
+  return /^\d+\.png$/i.test(name) || /\.pdf$/i.test(name) || name === "caption.txt";
+}
+
 function copyDirRecursive(srcDir, destDir) {
   fs.mkdirSync(destDir, { recursive: true });
+  const srcNames = new Set(fs.readdirSync(srcDir));
+  for (const name of fs.readdirSync(destDir)) {
+    const destPath = path.join(destDir, name);
+    if (isRenderArtifact(name) && !srcNames.has(name) && fs.statSync(destPath).isFile()) {
+      fs.rmSync(destPath, { force: true });
+    }
+  }
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
@@ -105,8 +134,10 @@ function copyDirRecursive(srcDir, destDir) {
 }
 
 /**
- * Syncs `output/<slug>/` to Google Drive `02_Renders/<slug>/`
+ * Syncs `output/<slug>/` to Google Drive `01_Carousels/01_Ready/<slug>/`
  * Uses local Drive Stream path if configured, otherwise uses `gdrive` CLI + drive.config.json IDs.
+ * Slide PNGs/PDFs/captions left on Drive from an older, longer render are removed in local-stream
+ * mode and reported back as `stale` in gdrive-api mode.
  */
 export async function pushRenderToDrive(slug, outputRoot = path.join(BRAND.root, "output")) {
   const slugLocalDir = path.join(outputRoot, slug);
@@ -131,16 +162,24 @@ export async function pushRenderToDrive(slug, outputRoot = path.join(BRAND.root,
   const slugFolderMap = listFolderItemsMap(slugDriveId);
   const uploaded = [];
 
+  const stale = [];
+
   for (const entry of fs.readdirSync(slugLocalDir, { withFileTypes: true })) {
     const entryPath = path.join(slugLocalDir, entry.name);
     if (entry.isDirectory()) {
       const subId = ensureDriveSubfolder(entry.name, slugDriveId, slugFolderMap);
       const subMap = listFolderItemsMap(subId);
-      for (const file of fs.readdirSync(entryPath)) {
+      const localFiles = fs.readdirSync(entryPath);
+      for (const file of localFiles) {
         const filePath = path.join(entryPath, file);
         if (fs.statSync(filePath).isFile()) {
           const res = upsertDriveFile(filePath, subId, subMap);
           uploaded.push(`${entry.name}/${res.name} (${res.action})`);
+        }
+      }
+      for (const remoteName of subMap.keys()) {
+        if (isRenderArtifact(remoteName) && !localFiles.includes(remoteName)) {
+          stale.push(`${entry.name}/${remoteName}`);
         }
       }
     } else if (entry.isFile()) {
@@ -153,7 +192,8 @@ export async function pushRenderToDrive(slug, outputRoot = path.join(BRAND.root,
     mode: "gdrive-api",
     folderId: slugDriveId,
     url: `https://drive.google.com/drive/folders/${slugDriveId}`,
-    files: uploaded
+    files: uploaded,
+    stale
   };
 }
 
@@ -168,7 +208,7 @@ export async function pullAssetsFromDrive() {
   function downloadFolderFiles(folderId, targetDir) {
     fs.mkdirSync(targetDir, { recursive: true });
     const raw = runGdrive(["readonly", "ls", folderId, "--max", "100", "--json"]);
-    const items = JSON.parse(raw || "[]");
+    const items = parseItemList(raw);
     for (const item of items) {
       if (item.trashed || item.mimeType === "application/vnd.google-apps.folder") continue;
       const outPath = path.join(targetDir, item.name);
