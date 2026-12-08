@@ -56,3 +56,7 @@ output/
 ```
 
 AI ajanları için tasarım standartları ve şema referansı: [SKILL.md](./SKILL.md).
+
+## Lisans
+
+Kaynak kod [MIT Lisansı](./LICENSE) ile yayınlanır. KIDIMAN marka varlıkları (`assets/avatar.png`, `assets/images/kidiman/`) bu lisansa **dahil değildir**, tüm hakları saklıdır; kendi projelerinizde kendi görsellerinizi kullanın. Fontlar SIL Open Font License 1.1 kapsamındadır (`assets/fonts/OFL.txt`).

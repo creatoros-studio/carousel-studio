@@ -56,3 +56,7 @@ output/
 ```
 
 Design standards and schema reference for AI agents: [SKILL.md](./SKILL.md).
+
+## License
+
+The source code is released under the [MIT License](./LICENSE). The KIDIMAN brand assets (`assets/avatar.png`, `assets/images/kidiman/`) are **not** covered by it and are all rights reserved; replace them with your own. Fonts are under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
