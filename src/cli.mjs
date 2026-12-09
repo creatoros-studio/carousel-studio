@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import readline from "node:readline/promises";
 import { BRAND } from "../brand.config.mjs";
 import { validateContent } from "./validate.mjs";
 import { resolveContentImages } from "./image-fetcher.mjs";
@@ -13,7 +14,7 @@ function parseArgs(argv) {
   const cleaned = argv.filter((a) => a !== "--");
   const positional = [];
   const flags = {
-    target: "all",
+    target: null,
     preview: false,
     htmlOut: false,
     drive: false,
@@ -25,9 +26,9 @@ function parseArgs(argv) {
   for (let i = 0; i < cleaned.length; i++) {
     const arg = cleaned[i];
     if (arg === "--target" || arg === "-t") {
-      flags.target = cleaned[++i] || "all";
+      flags.target = cleaned[++i] || null;
     } else if (arg.startsWith("--target=")) {
-      flags.target = arg.split("=")[1];
+      flags.target = arg.split("=")[1] || null;
     } else if (arg === "--preview" || arg === "-p") {
       flags.preview = true;
     } else if (arg === "--drive" || arg === "-d") {
@@ -89,12 +90,36 @@ async function runCheck() {
   console.log(`✅ Tarayıcı motoru hazır (Chromium ${version}).`);
 }
 
+async function resolveTargetFlag(targetFlag) {
+  if (targetFlag) return targetFlag;
+
+  if (process.stdin.isTTY && process.stdout.isTTY) {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    try {
+      const answer = (
+        await rl.question("❓ Hangi platform için üretilsin? (linkedin / instagram / all): ")
+      )
+        .trim()
+        .toLowerCase();
+      if (answer) return answer;
+    } finally {
+      rl.close();
+    }
+  }
+
+  throw new Error(
+    "Hedef platform belirtilmedi. Lütfen kullanıcıya hangi platform için üretileceğini sorun ve '--target linkedin' veya '--target instagram' (ikisi birden istendiyse '--target all') kullanın."
+  );
+}
+
 async function runRender(inputArg, flags) {
   if (!inputArg) {
     throw new Error(
-      "Kullanım: node src/cli.mjs render <content/dosya.json | content/dosya.html> [--target all|linkedin|instagram] [--preview]"
+      "Kullanım: node src/cli.mjs render <content/dosya.json | content/dosya.html> --target <linkedin|instagram|all> [--preview]"
     );
   }
+
+  const resolvedTarget = await resolveTargetFlag(flags.target);
 
   const inputPath = path.resolve(process.cwd(), inputArg);
   if (!fs.existsSync(inputPath)) {
@@ -102,9 +127,9 @@ async function runRender(inputArg, flags) {
   }
 
   const targets =
-    flags.target === "all"
+    resolvedTarget === "all"
       ? ["linkedin", "instagram"]
-      : flags.target.split(",").map((s) => s.trim().toLowerCase());
+      : resolvedTarget.split(",").map((s) => s.trim().toLowerCase());
 
   const ext = path.extname(inputPath).toLowerCase();
   let slug = path.basename(inputPath, ext).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
@@ -214,9 +239,9 @@ async function main() {
   console.log(`CreatorOS Carousel Studio CLI
 Kullanım:
   npm run check
-  npm run render -- content/ornek.json                  # Hem LinkedIn PDF hem Instagram PNG üretir
   npm run render -- content/ornek.json --target linkedin --preview
-  npm run render -- content/ai-deck.html --target all   # Serbest AI HTML modunda üretim`);
+  npm run render -- content/ornek.json --target instagram --preview
+  npm run render -- content/ai-deck.html --target all   # Her iki platform için birlikte üretim`);
 }
 
 main().catch((err) => {

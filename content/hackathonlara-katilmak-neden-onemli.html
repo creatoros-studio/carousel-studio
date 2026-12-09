@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hackathon'lar Prompt Yarışına mı Döndü?</title>
+  <link rel="stylesheet" href="/templates/base.css" />
+  <script type="application/json" id="carousel-meta">
+  {
+    "slug": "hackathonlara-katilmak-neden-onemli",
+    "caption": "Bu aralar sık sık hackathon ve ideathon'lara katılıyorum. Ortama girince ilk fark ettiğin şey şu: ben dahil masadaki herkes AI konuşuyor, herkes projesini AI ile ayağa kaldırıyor.\n\nDışarıdan bakınca \"artık her şey en iyi prompt'u yazma yarışına döndü\" eleştirisi çok haklı duruyor. Ama içerideyken görüyorsun ki herkes aynı araçlara sahip olduğunda kodun kendisi artık kimseyi öne geçirmiyor.\n\nAsıl farkı hâlâ doğru problemi yakalamak, kriz anında ekip kalabilmek ve yan masadaki insanlarla kurduğun bağ yaratıyor. Neden hâlâ sahaya çıkmaya değdiğini slaytlarda özetledim.\n\nSence AI araçları hackathon kültürünü öldürdü mü, yoksa seviyeyi yukarı mı taşıdı?",
+    "hashtags": ["hackathon", "ideathon", "yapayzeka", "yazilim", "kariyer", "kidiman"]
+  }
+  </script>
+  <style>
+    /* Editorial 5-Slide Layout — adapts to 1080x1080 (LinkedIn) & 1080x1350 (Instagram) */
+    .ed-header {
+      padding: 44px 64px 22px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .slide--dark .ed-header {
+      border-bottom-color: var(--dark-border);
+    }
+    .ed-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ed-brand img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2.5px solid var(--primary);
+      object-fit: cover;
+    }
+    .ed-brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .slide--dark .ed-brand-title {
+      color: var(--white);
+    }
+    .ed-brand-title i {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .ed-counter {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .slide--dark .ed-counter {
+      color: var(--white);
+    }
+    .ed-counter span {
+      color: var(--muted);
+    }
+    .slide--dark .ed-counter span {
+      color: var(--dark-muted);
+    }
+
+    .ed-body {
+      flex: 1;
+      min-height: 0;
+      padding: 34px 64px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    body[data-platform="instagram"] .ed-body {
+      padding: 48px 64px 28px;
+    }
+
+    .ed-footer {
+      padding: 16px 64px 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .slide--dark .ed-footer {
+      color: var(--dark-muted);
+    }
+    .ed-next {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .slide--dark .ed-next {
+      color: #60A5FA;
+    }
+
+    .ed-kicker {
+      align-self: flex-start;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 23px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--kicker-c, var(--primary));
+      background: var(--kicker-bg, var(--primary-light));
+      border: 1.5px solid var(--kicker-b, #BFDBFE);
+      border-radius: 999px;
+      padding: 7px 22px;
+      margin-bottom: 20px;
+    }
+    .slide--dark .ed-kicker {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: #93C5FD;
+    }
+
+    .ed-display-h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 76px;
+      line-height: 0.96;
+      color: var(--ink);
+      margin-bottom: 26px;
+    }
+    body[data-platform="instagram"] .ed-display-h2 {
+      font-size: 76px;
+      margin-bottom: 34px;
+    }
+    .ed-display-h2 em {
+      font-style: normal;
+      color: var(--h2-accent, var(--primary));
+    }
+
+    /* Slide 1: Cover */
+    .cover-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 100px;
+      line-height: 1.05;
+      color: var(--white);
+      position: relative;
+      z-index: 2;
+      max-width: 84%;
+    }
+    body[data-platform="instagram"] .cover-title {
+      font-size: 112px;
+      max-width: 88%;
+    }
+    .cover-sub {
+      margin-top: 28px;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: #CBD5E1;
+      max-width: 490px;
+      z-index: 2;
+    }
+    .halo-ring {
+      position: absolute;
+      right: 46px;
+      bottom: 34px;
+      width: 356px;
+      height: 356px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.30) 0%, rgba(37, 99, 235, 0.04) 70%);
+      border: 2px solid rgba(147, 197, 253, 0.22);
+      z-index: 1;
+    }
+    body[data-platform="instagram"] .halo-ring {
+      width: 406px;
+      height: 406px;
+      bottom: 46px;
+    }
+    .halo-mascot {
+      position: absolute;
+      right: 54px;
+      bottom: 42px;
+      width: 340px;
+      z-index: 2;
+    }
+    body[data-platform="instagram"] .halo-mascot {
+      width: 390px;
+      right: 54px;
+      bottom: 54px;
+    }
+
+    /* Slide 2: Prompt Critique Terminal + Quote (Single Accent: Amber #F59E0B) */
+    .prompt-box {
+      background: #0D1117;
+      border: 2px solid #1E293B;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .prompt-top {
+      background: #161B22;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1E293B;
+    }
+    .prompt-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .prompt-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #334155;
+    }
+    .prompt-dots span:first-child {
+      background: #F59E0B;
+    }
+    .prompt-label {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+    .prompt-content {
+      padding: 22px 26px;
+      font-family: var(--font-mono);
+      font-size: 21px;
+      line-height: 1.5;
+      color: #E2E8F0;
+    }
+    .prompt-content .p-cmd {
+      color: #F59E0B;
+      font-weight: 700;
+    }
+    .prompt-content .p-muted {
+      color: #94A3B8;
+      display: block;
+      margin-top: 8px;
+      font-size: 19px;
+    }
+    .story-p {
+      font-size: 26px;
+      line-height: 1.48;
+      color: var(--body);
+      margin-bottom: 22px;
+    }
+    body[data-platform="instagram"] .story-p {
+      font-size: 29px;
+      margin-bottom: 28px;
+    }
+    .big-quote {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 52px;
+      line-height: 1.02;
+      color: var(--ink);
+      border-left: 10px solid #F59E0B;
+      padding: 16px 24px 16px 28px;
+      background: #FFFBEB;
+      border-radius: 0 18px 18px 0;
+    }
+    body[data-platform="instagram"] .big-quote {
+      font-size: 60px;
+      padding-top: 22px;
+      padding-bottom: 22px;
+    }
+    .big-quote em {
+      font-style: normal;
+      color: #D97706;
+    }
+
+    /* Slide 3: Old vs New Arena (Light Slide, Single Accent: Emerald #10B981) */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .vs-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vs-card--new {
+      border-color: #6EE7B7;
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.08);
+    }
+    .vs-tag {
+      align-self: flex-start;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      padding: 6px 16px;
+      border-radius: 10px;
+      background: #E2E8F0;
+      color: #475569;
+    }
+    .vs-card--new .vs-tag {
+      background: #10B981;
+      color: var(--white);
+    }
+    .vs-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .vs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 23px;
+      line-height: 1.42;
+      color: var(--body);
+    }
+    .vs-list li {
+      padding-left: 30px;
+      position: relative;
+    }
+    .vs-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #94A3B8;
+      font-weight: 800;
+    }
+    .vs-card--new .vs-list li::before {
+      content: "→";
+      color: #059669;
+    }
+    .vs-bottom {
+      margin-top: 22px;
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      border-left: 8px solid #10B981;
+      border-radius: 18px;
+      padding: 20px 26px;
+      font-size: 24px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .vs-bottom strong {
+      color: #047857;
+    }
+
+    /* Slide 4: 3 Things Prompt Cannot Replace + Question (Single Accent: Purple #8B5CF6) */
+    .core-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    body[data-platform="instagram"] .core-list {
+      gap: 22px;
+    }
+    .core-item {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      padding: 18px 24px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+    }
+    body[data-platform="instagram"] .core-item {
+      padding: 24px 26px;
+    }
+    .core-num {
+      flex: 0 0 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: #8B5CF6;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .core-copy {
+      font-size: 25px;
+      line-height: 1.32;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .core-copy small {
+      display: block;
+      font-weight: 450;
+      font-size: 21px;
+      color: var(--body);
+      margin-top: 4px;
+      line-height: 1.38;
+    }
+    .ask-banner {
+      margin-top: 20px;
+      background: #0F172A;
+      color: var(--white);
+      border-radius: 20px;
+      padding: 22px 28px;
+      font-size: 23px;
+      line-height: 1.42;
+      font-weight: 600;
+      border-left: 8px solid #8B5CF6;
+    }
+    body[data-platform="instagram"] .ask-banner {
+      margin-top: 30px;
+      padding: 28px 32px;
+      font-size: 25px;
+    }
+
+    /* Slide 5: Unified Dark Closing CTA */
+    .closing-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 64px;
+      position: relative;
+    }
+    .closing-avatar {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      border: 6px solid var(--white);
+      box-shadow: 0 0 0 14px rgba(37, 99, 235, 0.32), 0 24px 60px rgba(0, 0, 0, 0.5);
+      margin-bottom: 34px;
+      object-fit: cover;
+    }
+    .closing-h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 94px;
+      line-height: 0.96;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .closing-h2 em {
+      font-style: normal;
+      color: #60A5FA;
+    }
+    .closing-sub {
+      font-size: 25px;
+      line-height: 1.45;
+      color: var(--dark-muted);
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+    .social-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      z-index: 2;
+    }
+    .social-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 24px;
+      font-weight: 600;
+      background: var(--dark-surface);
+      border: 2px solid var(--dark-border);
+      border-radius: 999px;
+      padding: 12px 34px;
+      color: var(--white);
+    }
+    .social-pill span {
+      color: #60A5FA;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 25px;
+      letter-spacing: 0.1em;
+    }
+    .closing-wave {
+      position: absolute;
+      left: 34px;
+      bottom: 22px;
+      width: 225px;
+    }
+    body[data-platform="instagram"] .closing-wave {
+      width: 260px;
+      bottom: 32px;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <!-- SLIDE 1: KAPAK (Koyu Tema + Halo + Kıdıman) -->
+    <section class="slide slide--dark slide--grid">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">01 <span>/ 05</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker">HACKATHON &amp; IDEATHON</div>
+        <h1 class="cover-title">
+          HACKATHON'LAR<br />
+          <span style="color:#F59E0B;">PROMPT YARIŞINA</span><br />
+          MI DÖNDÜ?
+        </h1>
+        <p class="cover-sub">
+          Peki hâlâ katılmaya değer mi?
+        </p>
+        <div class="halo-ring"></div>
+        <img class="halo-mascot mascot-glow" src="/assets/images/kidiman/sticker-laptop-transparent.png" alt="Kıdıman" />
+      </div>
+      <footer class="ed-footer">
+        <span>Yiğit Arda Kıdıman</span>
+        <span class="ed-next">KAYDIR →</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: ODADAKİ FİL (Açık Tema, Vurgu: Amber #F59E0B) -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">02 <span>/ 05</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker" style="--kicker-c:#B45309;--kicker-bg:#FFFBEB;--kicker-b:#FDE68A;">ODADAKİ FİL</div>
+        <h2 class="ed-display-h2" style="--h2-accent:#D97706;">ELEŞTİRİ HAKLI, <em>SONUÇ YANLIŞ.</em></h2>
+
+        <div class="prompt-box">
+          <div class="prompt-top">
+            <div class="prompt-dots"><span></span><span></span><span></span></div>
+            <span class="prompt-label" lang="en">ai-agent — bash</span>
+          </div>
+          <div class="prompt-content">
+            <span class="p-cmd">&gt; prompt:</span> "Bana 48 saatlik hackathon için çalışan bir SaaS MVP üret."
+            <span class="p-muted">✓ Arayüz, auth ve veritabanı 2 saatte hazır. Peki ya sonrası?</span>
+          </div>
+        </div>
+
+        <p class="story-p">
+          Eskiden 48 saatte zar zor ayağa kalkan prototipler artık birkaç saatte çıkıyor. Ama herkesin aynı AI aracına sahip olduğu masada <strong>kodun kendisi artık fark yaratmıyor.</strong>
+        </p>
+
+        <blockquote class="big-quote">
+          Üretmek kolaylaştığında, <em>doğru şeyi üretmek</em> zorlaşır.
+        </blockquote>
+      </div>
+      <footer class="ed-footer">
+        <span>Oyunun kuralları değişti</span>
+        <span class="ed-next">→</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: ESKİ OYUN VS YENİ OYUN (Açık Tema, Vurgu: Yeşil #10B981) -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">03 <span>/ 05</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker" style="--kicker-c:#047857;--kicker-bg:#ECFDF5;--kicker-b:#A7F3D0;">KURAL DEĞİŞİMİ</div>
+        <h2 class="ed-display-h2" style="--h2-accent:#10B981;">"NASIL YAPARIM?" <em>UCUZLADI.</em></h2>
+
+        <div class="vs-grid">
+          <div class="vs-card">
+            <span class="vs-tag">ESKİ HACKATHON</span>
+            <h3 class="vs-title">KOD BARİYERİ</h3>
+            <ul class="vs-list">
+              <li>Sıfırdan ekran ve API kurmak sürenin %80'ini yerdi.</li>
+              <li>"Çalışan herhangi bir demo" jüriyi etkilemeye yeterdi.</li>
+              <li>Teknik kas tek başına belirleyiciydi.</li>
+            </ul>
+          </div>
+          <div class="vs-card vs-card--new">
+            <span class="vs-tag">YENİ HACKATHON</span>
+            <h3 class="vs-title">VİZYON BARİYERİ</h3>
+            <ul class="vs-list">
+              <li>Herkes çalışan ekranla sahneye çıkıyor.</li>
+              <li>Gerçek bir kullanıcı acısına dokunmayan fikir anında eleniyor.</li>
+              <li><strong>"Neyi, neden çözmeliyim?"</strong> sorusu kazanıyor.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="vs-bottom">
+          <strong>Özet:</strong> Etkinlikler artık "kim daha hızlı klavye kullanıyor" değil, <strong>"kim gerçek problemi daha doğru kurguluyor"</strong> arenası.
+        </div>
+      </div>
+      <footer class="ed-footer">
+        <span>Kod araçtır, amaç problem çözmek</span>
+        <span class="ed-next" style="color:#10B981;">→</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: HİÇBİR PROMPT'UN VEREMEDİĞİ 3 ŞEY (Açık Tema, Vurgu: Mor #8B5CF6) -->
+    <section class="slide">
+      <header class="ed-header">
+        <div class="ed-brand">
+          <img src="/assets/avatar.png" alt="KIDIMAN" />
+          <span class="ed-brand-title" lang="en">KIDIMAN<i>.</i></span>
+        </div>
+        <div class="ed-counter">04 <span>/ 05</span></div>
+      </header>
+      <div class="ed-body">
+        <div class="ed-kicker" style="--kicker-c:#6D28D9;--kicker-bg:#F5F3FF;--kicker-b:#DDD6FE;">NEDEN KATILMALISIN?</div>
+        <h2 class="ed-display-h2" style="--h2-accent:#8B5CF6;">PROMPT'UN VEREMEDİĞİ <em>3 KAS.</em></h2>
+
+        <div class="core-list">
+          <div class="core-item">
+            <div class="core-num">01</div>
+            <div class="core-copy">
+              Kaos ve zaman baskısında ekip olmak
+              <small>Fikir ayrılığını yönetmek, pivot etmek ve son saatte çöken demoyu birlikte toparlamak.</small>
+            </div>
+          </div>
+          <div class="core-item">
+            <div class="core-num">02</div>
+            <div class="core-copy">
+              Ürünü 3 dakikada anlatabilmek
+              <small>Çalışan kod yetmez; jüriye problemi ve etkiyi 180 saniyede geçiremiyorsan ürün masada kalır.</small>
+            </div>
+          </div>
+          <div class="core-item">
+            <div class="core-num">03</div>
+            <div class="core-copy">
+              Yan masadaki insanlarla kurulan bağ
+              <small>Ödül almasan bile gece 3'te tanıştığın kişiler yarınki iş ortağın veya referansın oluyor.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="ask-banner">
+          Sence AI araçları hackathon kültürünü öldürdü mü, yoksa seviyeyi yukarı mı taşıdı? Yorumlarda buluşalım.
+        </div>
+      </div>
+      <footer class="ed-footer">
+        <span>Gerçek iş hayatının 48 saatlik simülasyonu</span>
+        <span class="ed-next" style="color:#8B5CF6;">→</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: KAPANIŞ / CTA (Koyu Tema) -->
+    <section class="slide slide--dark slide--grid">
+      <div class="closing-center">
+        <img class="closing-avatar" src="/assets/avatar.png" alt="KIDIMAN" />
+        <h2 class="closing-h2" lang="en">KIDIMAN<em style="color:var(--primary);">.</em></h2>
+        <p class="closing-sub">Faydalı bulduysan kaydet ve bir sonraki etkinliğe beraber girmek istediğin arkadaşına gönder.</p>
+        <div class="social-pills">
+          <div class="social-pill"><span lang="en">LINKEDIN</span>Yiğit Arda Kıdıman</div>
+          <div class="social-pill"><span lang="en">INSTAGRAM</span><b lang="en" style="font-weight:600;">@codewithkidiman</b></div>
+          <div class="social-pill"><span lang="en">WEB</span><b lang="en" style="font-weight:600;">kidiman.com</b></div>
+        </div>
+        <img class="closing-wave mascot-glow" src="/assets/images/kidiman/sticker-waving-code-transparent.png" alt="Kıdıman" />
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

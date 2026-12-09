@@ -1,6 +1,6 @@
 ---
 name: carousel-studio
-description: Kıdıman (KIDIMAN) Brand Kit uyumlu AI-Native Carousel Engine. Tek bir JSON veya serbest HTML dosyasından aynı anda LinkedIn 1:1 vektör PDF (1080x1080) ve Instagram 4:5 PNG (1080x1350) + caption üretir.
+description: Kıdıman (KIDIMAN) Brand Kit uyumlu AI-Native Carousel Engine. JSON veya serbest HTML dosyasından hedef platforma göre LinkedIn 1:1 vektör PDF (1080x1080) veya Instagram 4:5 PNG (1080x1350) + caption üretir.
 ---
 
 # Carousel Studio — AI-Native Tasarım & Üretim Rehberi
@@ -128,18 +128,23 @@ Bu proje (`@creatoros/carousel-studio`), **Kıdıman (`KIDIMAN`)** marka kimliğ
 
 ## 5. Çalıştırma ve Doğrulama Akışı
 
-```bash
-# 1. Tek komutla hem LinkedIn 1:1 Vektör PDF hem Instagram 4:5 PNG + caption üret:
-node src/cli.mjs render content/<slug>.json --preview
+- **Platform Seçimi Kuralı:** Kullanıcı hangi platforma paylaşacağını belirttiyse **yalnızca o platformu** üret; açıkça iki platform birden istenmedikçe aynı posttan iki ayrı çıktı oluşturma:
+  - Kullanıcı **"LinkedIn"** veya **"PDF"** dediyse → yalnızca `--target linkedin` çalıştır (`1080x1080` PDF + `caption.txt`).
+  - Kullanıcı **"Instagram"** dediyse → yalnızca `--target instagram` çalıştır (`1080x1350` PNG + `caption.txt`).
+  - **Platform hiç belirtilmediyse** → üretim başlatmadan önce kullanıcıya **"Bu postu hangi platform için hazırlayalım? (LinkedIn / Instagram)"** diye sor.
 
-# 2. Yalnızca tek bir platform üret:
-node src/cli.mjs render content/<slug>.json --target linkedin --preview
-node src/cli.mjs render content/<slug>.html --target all --preview
+```bash
+# 1. Yalnızca belirtilen hedef platformu üret (varsayılan akış):
+node src/cli.mjs render content/<slug>.html --target linkedin --preview
+node src/cli.mjs render content/<slug>.html --target instagram --preview
+
+# 2. Yalnızca açıkça her iki platform istendiğinde birlikte üret:
+node src/cli.mjs render content/<slug>.json --target all --preview
 
 # 3. Google Drive (CreatorOS / 01_Carousels/01_Ready/<slug>) senkronizasyonu:
-node src/cli.mjs render content/<slug>.html --preview --drive
+node src/cli.mjs render content/<slug>.html --target linkedin --preview --drive
 node src/cli.mjs push-drive <slug>
 node src/cli.mjs pull-assets
 ```
 
-Üretimden sonra `output/<slug>/linkedin/01.png` ve `output/<slug>/instagram/01.png` görsellerini görsel olarak incele; tipografi, boşluk dengesi ve satır kırılımlarını kontrol et.
+Üretimden sonra ilgili hedef klasördeki (`output/<slug>/linkedin/` veya `output/<slug>/instagram/`) önizleme görsellerini görsel olarak incele; tipografi, boşluk dengesi ve satır kırılımlarını kontrol et.

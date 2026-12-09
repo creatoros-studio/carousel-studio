@@ -239,7 +239,7 @@ export async function renderHtmlDeck({
         }
 
         let captionPath = null;
-        if (targetId === "instagram" && captionText) {
+        if (captionText) {
           captionPath = path.join(targetOutDir, "caption.txt");
           fs.writeFileSync(captionPath, captionText, "utf8");
         }
