@@ -206,10 +206,13 @@ export async function renderHtmlDeck({
         clearPreviousRender(targetOutDir);
 
         const shouldPdf = exportPdfOverride ?? preset.exportPdf;
-        const shouldPng = exportPngOverride ?? (preset.exportPng || exportPreviews);
+        const shouldDeliverablePng = exportPngOverride ?? preset.exportPng;
+        const shouldPreviewOnlyPng = !shouldDeliverablePng && exportPreviews;
 
         let pdfPath = null;
         const pngPaths = [];
+        const previewPaths = [];
+        let previewDir = null;
 
         if (shouldPdf) {
           pdfPath = path.join(targetOutDir, `${slug}.pdf`);
@@ -223,18 +226,31 @@ export async function renderHtmlDeck({
           });
         }
 
-        if (shouldPng) {
-          // Temporarily remove gap in deck for clean per-slide screenshot
+        if (shouldDeliverablePng || shouldPreviewOnlyPng) {
+          const pngDestDir = shouldDeliverablePng
+            ? targetOutDir
+            : path.join(outputDir, ".preview", slug, targetId);
+
+          if (shouldPreviewOnlyPng) {
+            previewDir = pngDestDir;
+            fs.mkdirSync(previewDir, { recursive: true });
+            clearPreviousRender(previewDir);
+          }
+
           const slideLocators = page.locator(".slide:visible");
           const count = await slideLocators.count();
           for (let i = 0; i < count; i++) {
             const fileName = `${String(i + 1).padStart(2, "0")}.png`;
-            const filePath = path.join(targetOutDir, fileName);
+            const filePath = path.join(pngDestDir, fileName);
             await slideLocators.nth(i).screenshot({
               path: filePath,
               type: "png"
             });
-            pngPaths.push(filePath);
+            if (shouldDeliverablePng) {
+              pngPaths.push(filePath);
+            } else {
+              previewPaths.push(filePath);
+            }
           }
         }
 
@@ -252,6 +268,8 @@ export async function renderHtmlDeck({
           outputDir: targetOutDir,
           pdfPath,
           pngPaths,
+          previewDir,
+          previewPaths,
           captionPath,
           overflowIssues: issues
         };

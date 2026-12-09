@@ -193,6 +193,9 @@ async function runRender(inputArg, flags) {
       console.log(`   🖼️ PNG Slaytlar: ${info.outputDir} (${info.pngPaths.length} adet)`);
     }
     if (info.captionPath) console.log(`   📝 Caption    : ${info.captionPath}`);
+    if (info.previewPaths?.length > 0) {
+      console.log(`   🔍 Kontrol PNG: ${info.previewDir} (${info.previewPaths.length} adet, çıktı/Drive dışı)`);
+    }
   }
 
   if (flags.drive) {

@@ -129,14 +129,15 @@ Bu proje (`@creatoros/carousel-studio`), **Kıdıman (`KIDIMAN`)** marka kimliğ
 ## 5. Çalıştırma ve Doğrulama Akışı
 
 - **Platform Seçimi Kuralı:** Kullanıcı hangi platforma paylaşacağını belirttiyse **yalnızca o platformu** üret; açıkça iki platform birden istenmedikçe aynı posttan iki ayrı çıktı oluşturma:
-  - Kullanıcı **"LinkedIn"** veya **"PDF"** dediyse → yalnızca `--target linkedin` çalıştır (`1080x1080` PDF + `caption.txt`).
-  - Kullanıcı **"Instagram"** dediyse → yalnızca `--target instagram` çalıştır (`1080x1350` PNG + `caption.txt`).
+  - Kullanıcı **"LinkedIn"** veya **"PDF"** dediyse → yalnızca `--target linkedin` çalıştır (`output/<slug>/linkedin/` içinde sadece `<slug>.pdf` ve `caption.txt` üretilir; çıktı klasörüne veya Drive'a PNG koyulmaz).
+  - Kullanıcı **"Instagram"** dediyse → yalnızca `--target instagram` çalıştır (`1080x1350` PNG slaytlar + `caption.txt`).
   - **Platform hiç belirtilmediyse** → üretim başlatmadan önce kullanıcıya **"Bu postu hangi platform için hazırlayalım? (LinkedIn / Instagram)"** diye sor.
+- **LinkedIn Görsel Kontrol Kuralı:** `--target linkedin --preview` çalıştırıldığında kontrol PNG'leri çıktı klasörünü ve Drive'ı kirletmemek için ayrı `output/.preview/<slug>/linkedin/` dizinine yazılır. Ajan görsel kalite kontrolünü buradan yapar; kullanıcıya ise yalnızca final PDF ve caption sunulur.
 
 ```bash
 # 1. Yalnızca belirtilen hedef platformu üret (varsayılan akış):
 node src/cli.mjs render content/<slug>.html --target linkedin --preview
-node src/cli.mjs render content/<slug>.html --target instagram --preview
+node src/cli.mjs render content/<slug>.html --target instagram
 
 # 2. Yalnızca açıkça her iki platform istendiğinde birlikte üret:
 node src/cli.mjs render content/<slug>.json --target all --preview
@@ -147,4 +148,4 @@ node src/cli.mjs push-drive <slug>
 node src/cli.mjs pull-assets
 ```
 
-Üretimden sonra ilgili hedef klasördeki (`output/<slug>/linkedin/` veya `output/<slug>/instagram/`) önizleme görsellerini görsel olarak incele; tipografi, boşluk dengesi ve satır kırılımlarını kontrol et.
+Üretimden sonra görselleri (`output/.preview/<slug>/linkedin/` veya `output/<slug>/instagram/`) görsel olarak incele; tipografi, boşluk dengesi ve satır kırılımlarını kontrol et.

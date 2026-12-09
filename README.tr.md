@@ -5,7 +5,7 @@
 **Kıdıman (`KIDIMAN`)** Brand Kit uyumlu, HTML/CSS + Playwright tabanlı **AI-Native Carousel Engine**.
 
 Tek bir içerik kaynağından (`.json` şablonu veya serbest `.html` tasarımı) tek komutla:
-- **LinkedIn (1080×1080, 1:1):** Seçilebilir vektör metinli PDF (`<slug>.pdf`) + `caption.txt` + isteğe bağlı PNG önizlemeleri
+- **LinkedIn (1080×1080, 1:1):** Seçilebilir vektör metinli PDF (`<slug>.pdf`) + `caption.txt` (`--preview` kontrol PNG'leri çıktı klasörünü ve Drive'ı kirletmemek için ayrı `output/.preview/` dizinine yazılır)
 - **Instagram (1080×1350, 4:5):** Yüksek çözünürlüklü PNG slaytlar (`01.png`, `02.png`...) + `caption.txt`
 
 üretir ve her slaytta gerçek tarayıcı DOM motoruyla **otomatik taşma (overflow) kontrolü** yapar.
@@ -49,8 +49,7 @@ output/
 └── <slug>/
     ├── linkedin/
     │   ├── <slug>.pdf       # 1080x1080 vektör metinli LinkedIn PDF
-    │   ├── caption.txt      # Hook + açıklama + hashtag metni
-    │   └── 01.png ...       # (--preview verildiğinde kontrol PNG'leri)
+    │   └── caption.txt      # Hook + açıklama + hashtag metni
     └── instagram/
         ├── 01.png ...       # 1080x1350 Instagram slaytları
         └── caption.txt      # Hook + açıklama + hashtag metni

@@ -5,7 +5,7 @@
 **Kıdıman (`KIDIMAN`)** Brand Kit compliant, HTML/CSS + Playwright powered **AI-Native Carousel Engine**.
 
 From a single content source (`.json` template or freeform `.html` design), with one command it generates:
-- **LinkedIn (1080×1080, 1:1):** Selectable vector-text PDF (`<slug>.pdf`) + `caption.txt` + optional PNG previews
+- **LinkedIn (1080×1080, 1:1):** Selectable vector-text PDF (`<slug>.pdf`) + `caption.txt` (inspection PNGs under `--preview` are isolated in `output/.preview/` so LinkedIn output & Drive stay clean)
 - **Instagram (1080×1350, 4:5):** High-resolution PNG slides (`01.png`, `02.png`...) + `caption.txt`
 
 and runs **automatic overflow detection** on every slide using a real browser DOM engine.
@@ -49,8 +49,7 @@ output/
 └── <slug>/
     ├── linkedin/
     │   ├── <slug>.pdf       # 1080x1080 vector-text LinkedIn PDF
-    │   ├── caption.txt      # Hook + description + hashtags
-    │   └── 01.png ...       # (preview PNGs when --preview is passed)
+    │   └── caption.txt      # Hook + description + hashtags
     └── instagram/
         ├── 01.png ...       # 1080x1350 Instagram slides
         └── caption.txt      # Hook + description + hashtags
